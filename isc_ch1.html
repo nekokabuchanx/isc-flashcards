@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>USCPA・ISC論点まとめ ISC AreaI CH1 フラッシュカード</title>
+<meta property="og:title" content="シン・ISC論点厳選 | ISC AreaI CH1 フラッシュカード">
+<meta property="og:description" content="情報システムの3要素からハードウェア、ソフトウェア、ネットワーク、データベース、クラウド・ブロックチェーンまで、Chapter1全体を扱う章。">
+<meta property="og:image" content="https://nekokabuchanx.github.io/isc-flashcards/ogp.png">
+<meta property="og:url" content="https://nekokabuchanx.github.io/isc-flashcards/isc_ch1.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+  :root{
+    --ink:#14213D;
+    --paper:#F6F4EE;
+    --paper2:#EFEBE1;
+    --gold:#B8862B;
+    --teal:#1F5F5B;
+    --warn:#9C3B2E;
+    --line:#D8D2C2;
+    --text:#232323;
+    --sub:#6B6558;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    font-family:'Noto Sans JP','メイリオ',sans-serif;
+    color:var(--text);
+    padding:28px 20px 60px;
+  }
+
+  .masthead{
+    max-width:980px;margin:0 auto 22px;
+    border-bottom:3px solid var(--ink);
+    padding-bottom:14px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:16px;flex-wrap:wrap;
+  }
+  .masthead .brand{font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;}
+  .masthead h1{
+    font-family:'Noto Serif JP';font-weight:900;
+    font-size:22px;color:var(--ink);margin:2px 0 0;letter-spacing:.02em;
+  }
+  .masthead .en{font-size:12px;color:var(--sub);font-style:italic;margin-top:2px;}
+  .progress-wrap{text-align:right;min-width:150px;}
+  .progress-label{font-size:11px;color:var(--sub);margin-bottom:4px;}
+  .progress-bar{width:150px;height:6px;background:var(--paper2);border:1px solid var(--line);}
+  .progress-fill{height:100%;background:var(--teal);width:0%;transition:width .35s;}
+  .progress-count{font-size:13px;color:var(--ink);font-weight:700;margin-top:4px;}
+
+  .flowmap{
+    max-width:980px;margin:0 auto 12px;
+    background:var(--ink);color:var(--paper);
+    padding:16px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .flowmap .step{
+    font-size:13px;font-weight:700;padding:5px 10px;border:1px solid rgba(246,244,238,.35);
+    white-space:nowrap;
+  }
+  .flowmap .arrow{color:var(--gold);font-weight:900;}
+  .flow-caption{max-width:980px;margin:0 auto 26px;font-size:11.5px;color:var(--sub);text-align:right;font-style:italic;}
+
+  .learning-map{max-width:980px;margin:0 auto 32px;overflow-x:auto;}
+  .learning-map table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .learning-map th{
+    background:var(--ink);color:var(--paper);text-align:left;padding:8px 10px;font-weight:700;
+  }
+  .learning-map td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .learning-map tr:nth-child(even) td{background:var(--paper2);}
+  .learning-map .no{color:var(--gold);font-weight:900;width:28px;}
+  .learning-map .topic{font-weight:700;color:var(--ink);width:220px;}
+  .learning-map .rule{color:var(--teal);font-weight:700;white-space:nowrap;}
+
+  .grid{
+    max-width:980px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;
+  }
+  .card-slot{perspective:1600px;height:400px;}
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    cursor:pointer;
+  }
+  .card-slot.flipped .card{transform:rotateY(180deg);}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    border:1px solid var(--ink);display:flex;flex-direction:column;
+    padding:16px 16px 14px;overflow:hidden;
+  }
+  .front{background:var(--paper);}
+  .back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);}
+
+  .tag-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .no-badge{font-family:'Noto Serif JP';font-weight:900;font-size:18px;color:var(--gold);}
+  .done-badge{font-size:10px;letter-spacing:.08em;color:var(--sub);border:1px solid var(--line);padding:2px 6px;}
+  .front .done-badge.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+  .front h2{
+    font-family:'Noto Serif JP';font-size:14.5px;font-weight:700;color:var(--ink);
+    margin:0 0 8px;line-height:1.3;
+  }
+  .q-label{font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:6px;}
+  .front .question{
+    font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5;margin-bottom:10px;
+    padding:8px 10px;background:var(--paper2);border-left:3px solid var(--warn);
+  }
+  .front .why{font-size:12px;color:var(--sub);line-height:1.6;margin-bottom:10px;}
+  .front .rule-tag{
+    margin-top:auto;font-size:11px;color:var(--teal);font-weight:700;
+    border-top:1px dashed var(--line);padding-top:8px;
+  }
+  .flip-hint{font-size:10px;color:var(--sub);text-align:right;margin-top:6px;}
+
+  .back .core{font-size:12px;line-height:1.65;margin-bottom:8px;}
+  .back .conv{
+    font-size:11.5px;line-height:1.55;margin-bottom:7px;padding-bottom:7px;
+    border-bottom:1px solid rgba(246,244,238,.15);
+  }
+  .back .conv:last-of-type{border-bottom:none;}
+  .back .conv .x{color:#E0A79A;}
+  .back .conv .o{color:#9FD8B5;}
+  .back .summary{
+    font-size:11.5px;font-weight:700;line-height:1.5;color:#fff;
+    background:rgba(255,255,255,.08);padding:7px 9px;margin-top:auto;border-left:3px solid var(--gold);
+  }
+
+  footer{max-width:980px;margin:36px auto 0;font-size:11px;color:var(--sub);text-align:center;}
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div>
+      <div class="brand">シン・ISC論点厳選</div>
+      <h1>ISC AreaI CH1 情報システムの基礎（ハードウェア・ソフトウェア・ネットワーク・データベース・クラウド）</h1>
+      <div class="en">Decision Framework — Information Systems Fundamentals</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">習得進捗</div>
+      <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+      <div class="progress-count" id="pc">0 / 28</div>
+    </div>
+  </div>
+
+  <div class="flowmap">
+    <div class="step">入力→処理→出力</div>
+    <div class="arrow">→</div>
+    <div class="step">ハードウェア/ソフトウェア</div>
+    <div class="arrow">→</div>
+    <div class="step">ネットワーク/データベース</div>
+    <div class="arrow">→</div>
+    <div class="step">クラウド/ブロックチェーン/RPA</div>
+  </div>
+  <div class="flow-caption">情報システムを構成する要素を、入力から処理・出力、そして基盤技術（ハード・ソフト・ネットワーク・DB・クラウド）まで一気通貫で押さえる。</div>
+
+  <div class="learning-map">
+    <table>
+      <tr><th class="no">No.</th><th class="topic">論点</th><th>判定ルール（暗記フック）</th></tr>
+      <tr><td class="no">01</td><td class="topic">情報システムの3要素とAIS</td><td class="rule">ETLはDWHへの格納経路、AISはあくまで企業情報システムの一部</td></tr>
+      <tr><td class="no">02</td><td class="topic">監査証跡の定義</td><td class="rule">コンピュータ化は監査証跡を圧縮するが失わせない</td></tr>
+      <tr><td class="no">03</td><td class="topic">情報システムの階層別分類</td><td class="rule">階層が上がるほど定型業務→非定型・戦略的意思決定へシフト</td></tr>
+      <tr><td class="no">04</td><td class="topic">TPSとMISの違い</td><td class="rule">MISはTPSデータの要約・定型報告が中心で予測分析は不得手</td></tr>
+      <tr><td class="no">05</td><td class="topic">DSSとESSの違い</td><td class="rule">DSSは半構造的問題の双方向支援、ESSは非構造的・長期的意思決定支援</td></tr>
+      <tr><td class="no">06</td><td class="topic">5要素構成とCPU・主記憶装置</td><td class="rule">CPU=ALU+制御装置、主記憶=揮発性のRAMと不揮発性のROM</td></tr>
+      <tr><td class="no">07</td><td class="topic">補助記憶装置の種類</td><td class="rule">ランダムアクセスの可否が磁気ディスクと磁気テープを分ける最大の判定軸</td></tr>
+      <tr><td class="no">08</td><td class="topic">入力装置・出力装置</td><td class="rule">入力装置はデータを機械が読み取れる形にする手段で分類する</td></tr>
+      <tr><td class="no">09</td><td class="topic">自動データ入力の位置づけ</td><td class="rule">POS等の自動入力は人間の手入力より正確性が高い</td></tr>
+      <tr><td class="no">10</td><td class="topic">モバイル技術・BYOD</td><td class="rule">BYODは利便性とセキュリティ・労務管理のトレードオフ</td></tr>
+      <tr><td class="no">11</td><td class="topic">バッチ処理 vs オンライン・リアルタイム処理</td><td class="rule">マスターファイルがいつ更新されるかで判定する</td></tr>
+      <tr><td class="no">12</td><td class="topic">ソフトウェアの基本構成とOSの機能</td><td class="rule">OS・ミドルウェア・アプリの階層関係を押さえる</td></tr>
+      <tr><td class="no">13</td><td class="topic">コンパイラ vs インタプリタ</td><td class="rule">コンパイラは一括翻訳、インタプリタは一命令ごとに翻訳・実行</td></tr>
+      <tr><td class="no">14</td><td class="topic">プログラミング言語の分類</td><td class="rule">低水準から高水準へ、機械語→アセンブラ→手続き型→オブジェクト指向の順</td></tr>
+      <tr><td class="no">15</td><td class="topic">ERP・CRM・XBRL</td><td class="rule">ERPは経常取引の統合管理、CRMは顧客関係管理と役割を対比する</td></tr>
+      <tr><td class="no">16</td><td class="topic">接続形態（トポロジー）</td><td class="rule">中心ホストの有無と障害時に全体が止まるかで区別する</td></tr>
+      <tr><td class="no">17</td><td class="topic">対象地域とVPN</td><td class="rule">LANは私設ネットワークで地球規模を対象としない点がWANとの違い</td></tr>
+      <tr><td class="no">18</td><td class="topic">処理方式（集中・分散、C/S・P2P）</td><td class="rule">1台に集中か複数に分散か、役割固定か対等かを区別する</td></tr>
+      <tr><td class="no">19</td><td class="topic">インターネットとWebインフラ</td><td class="rule">URLの4要素とTCP/IPが事実上の標準プロトコルである点を押さえる</td></tr>
+      <tr><td class="no">20</td><td class="topic">データ階層と従来のファイル処理の問題点</td><td class="rule">bit→byte→field→record→file→databaseの順</td></tr>
+      <tr><td class="no">21</td><td class="topic">データベースの定義と関連用語</td><td class="rule">DDL(定義)・DML(操作)・スキーマ(仕様)・データディクショナリー(用語辞書)を対で覚える</td></tr>
+      <tr><td class="no">22</td><td class="topic">DBMSとSQL</td><td class="rule">DBMS最大の利点はデータの独立性、SQLはDDL/DML/DCLの3区分</td></tr>
+      <tr><td class="no">23</td><td class="topic">ビジネスインテリジェンス(BI)の構成</td><td class="rule">ETL→DWH→データマート→OLAPの一方通行の流れ</td></tr>
+      <tr><td class="no">24</td><td class="topic">スタースキーマ vs スノーフレークスキーマ</td><td class="rule">正規化の度合いだけが両者の違い</td></tr>
+      <tr><td class="no">25</td><td class="topic">データマネジメント(DMBOK)</td><td class="rule">データガバナンスとデータライフサイクル管理の2本柱</td></tr>
+      <tr><td class="no">26</td><td class="topic">エンド・ユーザー・コンピューティング(EUC)</td><td class="rule">現場主導の迅速な開発と統制の欠如のトレードオフ</td></tr>
+      <tr><td class="no">27</td><td class="topic">クラウドの分類・責任分担</td><td class="rule">どの層まで利用者が管理するかが階層(SaaS/PaaS/IaaS)により変わる</td></tr>
+      <tr><td class="no">28</td><td class="topic">デプロイモデル</td><td class="rule">プライベート/コミュニティ/パブリック/ハイブリッドの4種類</td></tr>
+      <tr><td class="no">29</td><td class="topic">ブロックチェーン</td><td class="rule">管理者不在＝非集約型データベース</td></tr>
+      <tr><td class="no">30</td><td class="topic">RPA</td><td class="rule">AIではない＝判断力を持たない単純作業の自動化ツール</td></tr>
+    </table>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>クリック / タップでカードが反転します。裏面を見た論点は自動でチェックが付きます。 © 2026 @nekokabuchanx</footer>
+
+<script>
+const cards = [
+{
+"no": "01",
+"title": "情報システムの3要素とAIS",
+"rule": "ETLはDWHへの格納経路、AISはあくまで企業情報システムの一部",
+"q": "データウェアハウス（DWH）は、日々の取引を処理するTPSそのものである。",
+"why": "DWHは時系列に蓄積した過去データから関連性を分析するためのシステムであり、日々の取引処理（TPS）そのものではない。ETL（抽出・変換・格納）を通じてAISなどからデータが格納される。",
+"conv": [
+[
+"DWHは日々の取引処理システムそのものである",
+"DWHは過去データを時系列に蓄積し分析するためのシステムである"
+],
+[
+"AISは企業情報システムとは別の独立したシステムである",
+"AISは企業情報システムの一部（財務データを扱うサブシステム）である"
+],
+[
+"フィードバックは入力段階のみで使われる仕組みである",
+"フィードバックは出力の妥当性を入力に反映し精度を高める仕組みである"
+]
+],
+"summary": "入力→処理→出力の流れの中で、AISは会計データを扱うサブシステム。ETLを経てDWHに蓄積される過去データと、TPSの日次処理を混同しない。"
+},
+{
+"no": "02",
+"title": "財務会計と監査証跡",
+"rule": "コンピュータ化は監査証跡を圧縮するが失わせない",
+"q": "タイムカードの電子化など処理のコンピュータ化が進むと、監査証跡は失われ、不正リスクも消える。",
+"why": "コンピュータ化は監査証跡の一部の形態を変えるだけで、関連する記録・設定の照合により追跡は可能。監査証跡が失われる、バッチ処理が必須になる、不正リスクが消える、はいずれも誤り。",
+"conv": [
+[
+"コンピュータ化で監査証跡は失われる",
+"コンピュータ化で各処理段階が圧縮されるが追跡は可能"
+],
+[
+"コンピュータ化により不正リスクは消える",
+"処理形態が変わるだけで不正リスクが消えるわけではない"
+],
+[
+"原始証憑→仕訳帳→元帳→試算表→財務諸表の順は監査証跡と無関係",
+"この流れそのものが監査証跡（audit trail）が追跡する経路である"
+]
+],
+"summary": "監査証跡は原始証憑から財務諸表までの追跡可能性。コンピュータ化は圧縮こそすれ、追跡自体を不可能にはしない。"
+},
+{
+"no": "03",
+"title": "情報システムの種類（組織階層による分類）",
+"rule": "階層が上がるほど定型業務→非定型・戦略的意思決定へシフト",
+"q": "MIS（経営情報システム）は、非定型的な予測分析を得意とするシステムである。",
+"why": "MISはTPSのデータを要約して定型報告を行うシステムであり、予測分析は不得手。データを集めても使いこなせなければ意味がない点も注意。",
+"conv": [
+[
+"MISは予測分析を得意とする",
+"MISはTPSデータの要約・定型報告が中心で予測分析は不得手"
+],
+[
+"ESSはエキスパートシステムとして専門家の知見を完全に代替する",
+"ESSは非構造的・長期的意思決定を支援するが専門家の代替ではない"
+],
+[
+"DSSは一方向的にレポートを出力するだけの仕組みである",
+"DSSは半構造的問題を分析モデルで支援し双方向的に利用される"
+]
+],
+"summary": "運用階層のTPSから戦略階層のESSまで、階層が上がるほど定型業務から非定型・戦略的意思決定への支援へと役割がシフトする。"
+},
+{
+"no": "04",
+"title": "5要素構成とCPU・主記憶装置",
+"rule": "CPU=ALU+制御装置、主記憶=揮発性のRAMと不揮発性のROM",
+"q": "RAMとROMは補助記憶装置に分類される。",
+"why": "RAM・ROMは補助記憶装置ではなく主記憶装置。磁気ディスクや磁気テープが補助記憶装置の例。CPUはALU（演算）と制御装置（命令取込・制御信号付与）から構成される。",
+"conv": [
+[
+"RAM・ROMは補助記憶装置である",
+"RAM・ROMは主記憶装置である"
+],
+[
+"主記憶（RAM）は不揮発性で電源offでもデータが残る",
+"RAMは揮発性で電源offでデータが消える"
+],
+[
+"ALUはプログラム命令の取込・制御信号の付与を行う",
+"ALUは数値演算・論理演算を実行し、命令取込・制御信号付与は制御装置の役割"
+]
+],
+"summary": "処理装置＝CPU（ALU＋制御装置）＋主記憶（RAM＝揮発性／ROM＝不揮発性・読出専用）。補助記憶装置とは明確に区別する。"
+},
+{
+"no": "05",
+"title": "補助記憶装置の種類",
+"rule": "ランダムアクセスの可否が磁気ディスクと磁気テープを分ける最大の判定軸",
+"q": "磁気テープはランダムアクセスが可能で、頻繁に参照するデータの保管に向いている。",
+"why": "磁気テープはランダムアクセス不可で、参照頻度の低いデータ向け。ランダムアクセス可能なのは磁気ディスク（ハードディスク・フロッピー等）。容量あたり単価は磁気テープの方が安い。",
+"conv": [
+[
+"磁気テープはランダムアクセスが可能である",
+"磁気テープはランダムアクセス不可で、磁気ディスクはランダムアクセス可能"
+],
+[
+"SSD・フラッシュメモリは電源offでデータが消える",
+"SSD・フラッシュメモリは電源offでもデータが消えない半導体メモリ"
+],
+[
+"RAIDは1台のHDDを高速化する技術で複数台管理とは無関係である",
+"RAIDは複数のHDDをまとめて1台のディスクとして管理し高速化・安全性を高める"
+]
+],
+"summary": "磁気ディスク＝ランダムアクセス可、磁気テープ＝不可・低単価で低頻度データ向け。RAID・SSD・光磁気ディスクも補助記憶装置の一種。"
+},
+{
+"no": "06",
+"title": "入力装置・出力装置",
+"rule": "入力装置はデータを機械が読み取れる形にする手段で分類する",
+"q": "磁気インク文字認識（MICR）は、写真や絵などの画像情報を取り込む入力装置である。",
+"why": "MICRは銀行の小切手処理に用いられ、口座番号・小切手番号等を特定する。画像情報を取り込むのはイメージスキャナ。バーコードリーダはPOSシステム等で用いられる。",
+"conv": [
+[
+"MICRは画像情報を取り込む入力装置である",
+"MICRは銀行の小切手処理用で口座番号・小切手番号等を特定する装置である"
+],
+[
+"OCRは画像を認識するがテキストは読み取れない",
+"OCRは手書・印刷された文字/記号を光学的手段で読取り認識する"
+],
+[
+"出力装置の例にはバーコードリーダが含まれる",
+"バーコードリーダは入力装置。出力装置の例はディスプレイ・プリンタ等"
+]
+],
+"summary": "入力装置はタッチパネル・バーコードリーダ・OCR・イメージスキャナ・MICR等、用途ごとに機能が異なる。出力装置は加工データを人間向けに出力する。"
+},
+{
+"no": "07",
+"title": "自動データ入力の位置づけ",
+"rule": "POS等の自動入力は人間の手入力より正確性が高い",
+"q": "POSシステム等の自動データ入力は、人間の手入力よりも正確性が低く、データ入力統制としては劣る手段である。",
+"why": "自動データ入力は人間の手入力より正確性が高く、データ入力統制として最良の手段とされる。手作業のヒューマンエラーを削減できる点がポイント。",
+"conv": [
+[
+"自動データ入力は手入力より正確性が低い",
+"自動データ入力は手入力より正確性が高い"
+],
+[
+"データ入力統制として最良なのは目視によるダブルチェックである",
+"データ入力統制として最良なのは自動データ入力（POS等）である"
+],
+[
+"自動データ入力はコストがかかるため統制目的には使われない",
+"自動データ入力はコストをかけてでも正確性向上のため広く採用される"
+]
+],
+"summary": "自動データ入力（POS等）は人為的ミスを減らすため、データ入力統制として最良の手段と位置づけられる。"
+},
+{
+"no": "08",
+"title": "モバイル技術・BYOD",
+"rule": "BYODは利便性とセキュリティ・労務管理のトレードオフ",
+"q": "スマートデバイスは内蔵機能が充実しているため、ウィルス対策ソフトの導入は不要である。",
+"why": "スマートデバイスは内蔵機能が充実していても「ウィルス対策は不要」にはならない。BYODは生産性向上等のメリットと、セキュリティ対策コスト増加・就労管理の煩雑化等のデメリットのトレードオフ。",
+"conv": [
+[
+"スマートデバイスはウィルス対策が不要である",
+"内蔵機能が充実していてもウィルス対策は必要である"
+],
+[
+"BYODのデメリットはコスト面のみである",
+"BYODのデメリットにはプライベート情報への懸念・就労管理の煩雑化も含まれる"
+],
+[
+"BYODのメリットは端末調達コスト削減のみである",
+"BYODのメリットには生産性向上・働く場所や時間の選択肢の拡大も含まれる"
+]
+],
+"summary": "BYODは端末調達コスト削減・生産性向上というメリットと、セキュリティ対策コスト・労務管理の煩雑化というデメリットを両にらみで評価する。"
+},
+{
+"no": "09",
+"title": "バッチ処理 vs オンライン・リアルタイム処理",
+"rule": "マスターファイルがいつ更新されるかで判定する",
+"q": "バッチ処理の欠点は、統制コストが高くなることである。",
+"why": "バッチ処理の欠点は「更新までデータが最新の状態を反映しない」ことのみ。統制の要否・コストの大小で単純比較すべきではない。オンライン・リアルタイム処理はマスターファイルが常に最新で適時性が求められる業務に最適。",
+"conv": [
+[
+"バッチ処理の欠点は統制コストの高さである",
+"バッチ処理の欠点は更新までデータが最新を反映しないことのみ"
+],
+[
+"オンライン処理は取引の種類ごとに蓄積して一括更新する",
+"オンライン処理は発生の都度即座に処理しマスターファイルは常に最新"
+],
+[
+"バッチ処理は現在ほとんど使われていない旧式の方式である",
+"バッチ処理は同種取引の一括処理として現在も広く利用されている"
+]
+],
+"summary": "バッチ処理＝蓄積して定期的に一括更新、リアルタイム処理＝発生の都度即時更新。判定軸はマスターファイルの更新タイミング。"
+},
+{
+"no": "10",
+"title": "ソフトウェアの基本構成とOSの機能",
+"rule": "OS・ミドルウェア・アプリの階層関係を押さえる",
+"q": "ミドルウェアはOSとアプリケーションの中間に位置し、両者の橋渡しをする（DBMS等）。",
+"why": "正しい。OSはコンピュータの基本動作を制御し全ソフトウェアがハードウェアへアクセスする際に経由する。OSの主要機能にはマルチプログラミング・マルチプロセシング・仮想記憶がある。",
+"conv": [
+[
+"OSに関わる統制で重要なのは変更管理のみである",
+"変更管理・sandbox内実行・バックアウト計画・変更ログの取得が重要"
+],
+[
+"マルチプロセシングは複数プログラムを1つのCPUで同時実行することである",
+"マルチプロセシングは複数CPUの稼働を指す（複数プログラム同時実行はマルチプログラミング）"
+],
+[
+"仮想記憶は主記憶の容量そのものを物理的に増設する技術である",
+"仮想記憶は補助記憶で記憶空間を拡張する技術である"
+]
+],
+"summary": "OS＝基本動作の制御、ミドルウェア＝OSとアプリの橋渡し。OSの主要機能（マルチプログラミング・マルチプロセシング・仮想記憶）を区別する。"
+},
+{
+"no": "11",
+"title": "言語プロセッサ：コンパイラ vs インタプリタ",
+"rule": "コンパイラは一括翻訳、インタプリタは一命令ごとに翻訳・実行",
+"q": "インタプリタは、プログラム全体を一括して機械語に翻訳してから実行する方式である。",
+"why": "一括翻訳するのはコンパイラ。インタプリタは一命令ごとに翻訳・実行するため、その場でエラー訂正が可能という特徴がある。",
+"conv": [
+[
+"インタプリタは一括翻訳方式である",
+"インタプリタは一命令ごとに翻訳・実行する方式である"
+],
+[
+"コンパイラはその場でエラー訂正ができる点が特徴である",
+"その場でエラー訂正ができるのはインタプリタの特徴である"
+],
+[
+"言語プロセッサの種類はコンパイラのみである",
+"言語プロセッサにはコンパイラとインタプリタの2種類がある"
+]
+],
+"summary": "コンパイラ＝一括翻訳（実行前に全体翻訳）、インタプリタ＝逐次翻訳・実行（その場でエラー訂正可）。この対比を軸に覚える。"
+},
+{
+"no": "12",
+"title": "プログラミング言語の分類",
+"rule": "低水準から高水準へ、機械語→アセンブラ→手続き型→オブジェクト指向の順",
+"q": "オブジェクト指向型言語は、実行させたい処理手順を記述する言語であり、再利用性は低い。",
+"why": "処理手順の記述が中心なのは手続き型言語（C言語・COBOL等）。オブジェクト指向型言語（Java・PHP等）はデータと手続きを一体化した「オブジェクト」が基本単位で、再利用性が高い。",
+"conv": [
+[
+"オブジェクト指向型言語は再利用性が低い",
+"オブジェクト指向型言語はデータと手続きを一体化しており再利用性が高い"
+],
+[
+"アセンブラ言語は機械語と1対1対応せず翻訳も不要である",
+"アセンブラ言語は機械語と1対1対応し、翻訳（アセンブル）が必要"
+],
+[
+"機械語は人間が記憶しやすい記号で構成される",
+"機械語は0と1の2進法で構成され人間には理解困難"
+]
+],
+"summary": "機械語（0/1）→アセンブラ（記号・1対1対応）→手続き型（処理手順記述）→オブジェクト指向（再利用性高い）の順に高水準化する。"
+},
+{
+"no": "13",
+"title": "ERP・CRM・XBRL",
+"rule": "ERPは経常取引の統合管理、CRMは顧客関係管理と役割を対比する",
+"q": "CRMは在庫管理システムであり、注文時に顧客部門を呼び出す機能が中心である。",
+"why": "CRMは顧客との長期的信頼関係を築く経営手法・システムであり、購買記録等を基にタイムリーな提案を可能にする。在庫管理システムではなく、注文時の顧客部門呼出も対象外。",
+"conv": [
+[
+"CRMは在庫管理システムである",
+"CRMは顧客との関係管理を行う経営手法・システムである"
+],
+[
+"ERPの改修は会計機能に影響しないため難易度は低い",
+"ERPの改修は会計機能にまで影響しうるため経営情報システムより難易度が高い"
+],
+[
+"XBRLは音声データの標準化言語である",
+"XBRLは財務報告用の情報を作成・流通・利用できるよう標準化されたWebベースの言語"
+]
+],
+"summary": "ERP＝経常取引を統合管理するTPS（会計中心に製造・販売・人事等を包含）、CRM＝顧客関係管理、XBRL＝財務報告標準言語、と役割を区別する。"
+},
+{
+"no": "14",
+"title": "接続形態（トポロジー）",
+"rule": "中心ホストの有無と障害時に全体が止まるかで区別する",
+"q": "スター型は、ホストが障害を起こしても他のノードへ迂回できるため全体は停止しない。",
+"why": "スター型はホストを中心に星状接続するため、ホスト障害時は全体がダウンする。1台停止でも他経路へ迂回できるのは完全メッシュ型の特徴。",
+"conv": [
+[
+"スター型はホスト障害時も全体が停止しない",
+"スター型はホスト障害時に全体がダウンする"
+],
+[
+"リング型はホストを中心に星状接続する方式である",
+"リング型はホスト無しで全機器をループ状に接続する方式である"
+],
+[
+"バス型では同時送信時に衝突（collision）が起きない",
+"バス型では共通回路に全機器が接続されるため同時送信時に衝突が発生する"
+]
+],
+"summary": "バス型（衝突あり）・スター型（ホスト障害で全停止）・リング型（一方向巡回）・完全メッシュ型（迂回可・コスト高）を対比する。"
+},
+{
+"no": "15",
+"title": "対象地域とVPN",
+"rule": "LANは私設ネットワークで地球規模を対象としない点がWANとの違い",
+"q": "LANは地球規模の広範囲を対象とする私設ネットワークである。",
+"why": "LANは同一建物内の専用伝送路で、地球規模を対象としない点、利用者自らが設置する私設ネットワークである点がWANとの違い。WANは地理的に広範囲な地点間の通信網。",
+"conv": [
+[
+"LANは地球規模を対象とする",
+"LANは同一建物内を対象とする私設ネットワークである"
+],
+[
+"VPNの種類は1種類のみである",
+"VPNにはリモート・アクセス／イントラネット／エクストラネットの3種類がある"
+],
+[
+"ISDNは日本で現在も主流の高速デジタル通信網である",
+"ISDNは日本では2024年にサービス終了済みである"
+]
+],
+"summary": "LAN（狭域・私設）とWAN（広域）を対象地域で区別し、VPNは目的別に3種類（リモートアクセス／イントラネット／エクストラネット）を押さえる。"
+},
+{
+"no": "16",
+"title": "処理方式（集中・分散、C/S・P2P）",
+"rule": "1台に集中か複数に分散か、役割固定か対等かを区別する",
+"q": "P2P方式は、サーバーとクライアントの役割が固定され、サーバーが高性能である必要がある方式である。",
+"why": "役割固定でサーバーが高性能である必要があるのはクライアント/サーバー方式。P2Pは対等な関係で専用サーバー不要、小規模LAN向き。",
+"conv": [
+[
+"P2Pは役割固定でサーバーが高性能である必要がある",
+"P2Pは対等な関係で専用サーバーを必要としない"
+],
+[
+"集中処理は複数台が分担しホスト依存度が低い方式である",
+"集中処理は1台のホストに依存し、障害時に全停止するリスクがある"
+],
+[
+"プロキシサーバーは訪問者データを一時保存し利用者識別に使う仕組みである",
+"プロキシサーバーは内部ネットワークの代理としてインターネット接続する仕組み（訪問者データの一時保存はクッキーの役割）"
+]
+],
+"summary": "集中処理vs分散処理、クライアント/サーバーvsP2Pという2つの軸で処理方式を整理する。"
+},
+{
+"no": "17",
+"title": "インターネットとWebインフラ",
+"rule": "URLの4要素とTCP/IPが事実上の標準プロトコルである点を押さえる",
+"q": "インターネット利用上最も難しいのは、最良の情報源を探すことである。",
+"why": "正しい。インターネットは誰の所有・管理下にもない分散型ネットワークであり、情報の質を見極める難しさが本質的課題とされる。TCP/IPが事実上のプロトコル標準。",
+"conv": [
+[
+"W3Cはインターネット接続を提供する事業者である",
+"W3Cは技術標準化団体である（接続提供はISPの役割）"
+],
+[
+"イントラネットは複数組織体間のネットワークを指す",
+"イントラネットは組織体内のネットワークを指す（複数組織体間はエクストラネット）"
+],
+[
+"SSLはファイル転送専用のプロトコルである",
+"SSLはデータ通信の暗号化を行う仕組み（URLがhttps://になる）"
+]
+],
+"summary": "HTTP・IP・ドメイン名・DNS・FTP・SSL等の用語を区別し、TCP/IPを介したISPの接続提供という基本構造を押さえる。"
+},
+{
+"no": "18",
+"title": "データ階層と従来のファイル処理の問題点",
+"rule": "bit→byte→field→record→file→databaseの順",
+"q": "従来のファイル処理システムの問題点の一つは、データの冗長性と混乱であり、部署ごとに同じデータを異なる名称で管理してしまうことである。",
+"why": "正しい。従来のファイル処理には①データの冗長性と混乱②プログラムとデータの過度な依存関係③統制・管理の欠如、という3つの問題点があり、これがデータベース誕生の背景となった。",
+"conv": [
+[
+"従来のファイル処理の問題はデータ量が多すぎることのみである",
+"問題点は冗長性・混乱、プログラムとの過度な依存、統制の欠如の3つ"
+],
+[
+"データ階層の順序はbyte→bit→field→recordである",
+"データ階層の順序はbit→byte→field→record→file→databaseである"
+],
+[
+"従来のファイル処理ではプログラムとデータが独立していた",
+"従来のファイル処理ではファイルとプログラムが過度に密接で更新コストが高かった"
+]
+],
+"summary": "従来のファイル処理の3つの問題点（冗長性・依存関係・統制欠如）がデータベース誕生の背景。データ階層はbit→byte→field→record→file→databaseの順。"
+},
+{
+"no": "19",
+"title": "データベースの定義と関連用語",
+"rule": "DDL(定義)・DML(操作)・スキーマ(仕様)・データディクショナリー(用語辞書)を対で覚える",
+"q": "データディクショナリーは、データそのものを保存する場所である。",
+"why": "データディクショナリーはデータ自体ではなく、データを表す情報（メタデータ）を保存する。DDLはデータベースの内容と構造を特定する言語、DMLは閲覧・変更を行う言語。",
+"conv": [
+[
+"データディクショナリーはデータそのものを保存する",
+"データディクショナリーはデータを表す情報（メタデータ）を保存する"
+],
+[
+"データベースの目的は各データ項目に複数の保存場所を持たせることである",
+"データベースの目的は各データ項目に単一の保存場所を持たせ重複を排除することである"
+],
+[
+"インデックスはデータベース全体のルールを定めるものである",
+"インデックスは高速抽出の仕組み（本の見出しに相当）である"
+]
+],
+"summary": "DDL（定義）・DML（操作）・スキーマ（全般ルール）／サブスキーマ（部分仕様）・データディクショナリー（メタデータ）を対で整理する。"
+},
+{
+"no": "20",
+"title": "DBMSとSQL",
+"rule": "DBMS最大の利点はデータの独立性、SQLはDDL/DML/DCLの3区分",
+"q": "監査人によるSQLの検証は、その後の改ざんの有無まで含めて完全に検証できる。",
+"why": "監査人によるSQL検証は、実行直後のデータ完全性を検証する手続にとどまり、その後の改ざんは否定できない。DBMS最大の利点はデータをアプリケーションから独立させること。",
+"conv": [
+[
+"SQL検証はその後の改ざんの有無まで保証する",
+"SQL検証は実行直後のデータ完全性の検証にとどまる"
+],
+[
+"DBMS最大の利点は処理速度の向上である",
+"DBMS最大の利点はデータの独立性（アプリケーションからの独立）である"
+],
+[
+"DCLにはSELECT・INSERTが含まれる",
+"DCLにはGRANT・REVOKEが含まれる（SELECT・INSERTはDML）"
+]
+],
+"summary": "SQLはDDL（CREATE/ALTER/DROP）・DML（SELECT/INSERT/UPDATE/DELETE）・DCL（GRANT/REVOKE）の3区分。DBMSの利点はデータ独立性。"
+},
+{
+"no": "21",
+"title": "ビジネスインテリジェンス(BI)の構成",
+"rule": "ETL→DWH→データマート→OLAPの一方通行の流れ",
+"q": "データマートは全社データを網羅的に格納する場所であり、データサイロにはなりにくい。",
+"why": "データマートはDWHから用途別に抽出した、特定部門用のデータであり、全社データではない。むしろ部門ごとに孤立した「データサイロ」になりやすい点に注意。",
+"conv": [
+[
+"データマートは全社データを網羅する",
+"データマートは特定部門用に抽出されたデータでありデータサイロになりやすい"
+],
+[
+"OLAPは定型レポートのみに用いられる",
+"OLAPは多次元分析結果をダッシュボードで視覚化するなど非定型分析にも用いられる"
+],
+[
+"BIの流れはOLAP→DWH→ETL→データマートの順である",
+"BIの流れはETL→DWH→データマート→OLAPの順である"
+]
+],
+"summary": "ETL（抽出・変換・格納）でDWHへ、DWHからデータマートへ用途別抽出、OLAPで多次元分析しダッシュボードで可視化、という一方通行の流れ。"
+},
+{
+"no": "22",
+"title": "スタースキーマ vs スノーフレークスキーマ",
+"rule": "正規化の度合いだけが両者の違い",
+"q": "スノーフレークスキーマは、ディメンションテーブルが非正規化されており、データ重複が生じやすいがクエリは高速である。",
+"why": "非正規化でクエリが高速なのはスタースキーマ。スノーフレークスキーマはディメンションテーブルを完全正規化（サブディメンションに分割）しており、重複は無いがテーブル結合が増える。",
+"conv": [
+[
+"スノーフレークスキーマは非正規化されクエリが高速である",
+"スノーフレークスキーマは完全正規化されテーブル結合が増える"
+],
+[
+"スタースキーマは完全正規化されている",
+"スタースキーマはディメンションテーブルが非正規化（1階層）されている"
+],
+[
+"両者の違いはテーブルの数のみである",
+"両者の本質的な違いは正規化の度合いである"
+]
+],
+"summary": "スタースキーマ＝非正規化・重複あり・高速、スノーフレークスキーマ＝完全正規化・重複なし・結合増。正規化の度合いが唯一の判定軸。"
+},
+{
+"no": "23",
+"title": "データマネジメント(DMBOK)",
+"rule": "データガバナンスとデータライフサイクル管理の2本柱",
+"q": "データライフサイクルにおける「廃棄」フェーズでは、不要データであっても保存し続けることが求められる。",
+"why": "廃棄フェーズでは、不要データは安全に廃棄することが求められる（改ざん・紛失防止のための安全な保存・冗長化は保管フェーズの役割）。",
+"conv": [
+[
+"廃棄フェーズでは不要データも保存し続ける",
+"廃棄フェーズでは不要データを安全に廃棄する"
+],
+[
+"データガバナンスはストレージの運用基盤そのものを指す",
+"データガバナンスは計画・監視・統制を指す（ストレージは別要素）"
+],
+[
+"登録・生成フェーズでは全てのデータを無制限に登録する",
+"登録・生成フェーズでは必要かつ正しいデータのみ登録する"
+]
+],
+"summary": "DMBOKはデータガバナンス／アーキテクチャ／ストレージ／セキュリティという統制軸と、登録・活用・保管・廃棄というライフサイクル軸の2本柱。"
+},
+{
+"no": "24",
+"title": "エンド・ユーザー・コンピューティング(EUC)",
+"rule": "現場主導の迅速な開発と統制の欠如のトレードオフ",
+"q": "EUCの問題点には、業務の属人化とテスト不足・記録の欠如が含まれる。",
+"why": "正しい。EUCとは情報システム部門以外の利用者が自らデータ処理を行うことで、①業務の属人化②テスト不足・記録の欠如③データ消失・漏洩リスクへの対応不足、という問題点がある。",
+"conv": [
+[
+"EUCは情報システム部門主導の開発手法である",
+"EUCは情報システム部門以外の利用者が自ら業務に活用しデータ処理を行うことである"
+],
+[
+"EUCの利点は迅速さのみで欠点は存在しない",
+"EUCは迅速さと引き換えに属人化・テスト不足等の統制上の欠点を伴う"
+],
+[
+"EUCの問題点にデータ消失・漏洩リスクは含まれない",
+"EUCの問題点にはデータ消失・漏洩リスクへの対応不足が含まれる"
+]
+],
+"summary": "EUCは現場主導の迅速な開発というメリットと、属人化・テスト不足・データリスクという統制上のデメリットのトレードオフとして評価する。"
+},
+{
+"no": "25",
+"title": "クラウドの分類・責任分担",
+"rule": "どの層まで利用者が管理するかが階層(SaaS/PaaS/IaaS)により変わる",
+"q": "PaaSでは、利用者はミドルウェア・OS・仮想環境まで管理責任を負う。",
+"why": "PaaSで利用者責任となるのはデータとアプリケーションまで。ミドルウェア・OS・仮想環境まで利用者責任となるのはIaaS。ハードウェア以下は常にプロバイダー責任。",
+"conv": [
+[
+"PaaSはミドルウェア・OS・仮想環境まで利用者責任である",
+"PaaSはデータとアプリケーションまでが利用者責任である"
+],
+[
+"SaaSはアプリケーションも利用者責任である",
+"SaaSはデータのみが利用者責任で、アプリケーションはプロバイダー責任"
+],
+[
+"ハードウェア以下の責任はSaaS/PaaS/IaaSで異なる",
+"ハードウェア以下（施設含む）は常にプロバイダー責任で共通"
+]
+],
+"summary": "SaaS＝データのみ利用者責任、PaaS＝データ+アプリ、IaaS＝OS以下（仮想環境含む）まで利用者責任。ハードウェアは常にプロバイダー責任。"
+},
+{
+"no": "26",
+"title": "デプロイモデル",
+"rule": "プライベート/コミュニティ/パブリック/ハイブリッドの4種類",
+"q": "パブリッククラウドを複数併用することを「ハイブリッドクラウド」と呼ぶ。",
+"why": "パブリッククラウドの複数併用は「マルチクラウド」と呼ばれる別概念。ハイブリッドはプライベートとパブリックを併用するデプロイモデル。",
+"conv": [
+[
+"パブリックの複数併用はハイブリッドクラウドと呼ばれる",
+"パブリックの複数併用はマルチクラウドと呼ばれる"
+],
+[
+"コミュニティクラウドは単独の組織のみが利用する",
+"コミュニティクラウドは特定の複数組織が共同利用する"
+],
+[
+"ハイブリッドはプライベートのみを組み合わせたモデルである",
+"ハイブリッドはプライベートとパブリックを併用するモデルである"
+]
+],
+"summary": "デプロイモデルはプライベート（単独）・コミュニティ（特定共同）・パブリック（複数共同）・ハイブリッド（プライベート+パブリック）の4種類。マルチクラウドとは別概念。"
+},
+{
+"no": "27",
+"title": "ブロックチェーン",
+"rule": "管理者不在＝非集約型データベース",
+"q": "ブロックチェーンでは、記録されたデータを後から削除することが可能である。",
+"why": "ブロックチェーンはデータの削除が不可能という特徴を持つ。管理者不在の非集約型データベースであり、一部参加者のダウンが全体に波及せず、改ざんは次ブロックとの不整合で即座に検知される。",
+"conv": [
+[
+"ブロックチェーンはデータの削除が可能である",
+"ブロックチェーンはデータの削除が不可能である"
+],
+[
+"ブロックチェーンは中央集権的な管理者が存在するデータベースである",
+"ブロックチェーンは管理者不在の非集約型データベースである"
+],
+[
+"ブロックチェーンでは一部参加者のダウンが全体に波及する",
+"一部参加者のダウンは全体に波及しない"
+]
+],
+"summary": "ブロックチェーンの本質は「非集約型データベース」。管理者不在・改ざん即検知・削除不可という3つの特徴を押さえる。"
+},
+{
+"no": "28",
+"title": "RPA",
+"rule": "AIではない＝判断力を持たない単純作業の自動化ツール",
+"q": "RPAは人間の判断（承認等）を要する業務も含め、あらゆる業務プロセスを自動化できるツールである。",
+"why": "RPAは例外対応や人間の判断（承認等）を要する業務の自動化は厳禁とされる。パソコン上の単純作業を記録・自動反復するツールであり、AIではない。",
+"conv": [
+[
+"RPAは人間の判断を要する業務も自動化できる",
+"RPAは人間の判断を要する業務の自動化は厳禁"
+],
+[
+"RPAはAIであり自ら学習・判断する",
+"RPAはAIではなく単純作業を記録・自動反復するツール"
+],
+[
+"RPAは個人が自由に導入・管理してよいツールである",
+"RPAは野良ロボット防止のため部門単位で管理すべきツールである"
+]
+],
+"summary": "RPAは単純作業の自動反復に限定され、判断を要する業務には使えない。個人管理ではなく部門単位での管理が求められる。"
+}
+];
+
+const grid = document.getElementById('grid');
+cards.forEach((c,i)=>{
+  const slot = document.createElement('div');
+  slot.className='card-slot';
+  slot.id='slot-'+i;
+  slot.innerHTML = `
+    <div class="card">
+      <div class="face front">
+        <div class="tag-row">
+          <div class="no-badge">${c.no}</div>
+          <div class="done-badge" id="badge-${i}">未学習</div>
+        </div>
+        <h2>${c.title}</h2>
+        <div class="q-label">QUESTION（正誤判定）</div>
+        <div class="question">${c.q}</div>
+        <div class="why">${c.why}</div>
+        <div class="rule-tag">RULE｜${c.rule}</div>
+        <div class="flip-hint">タップして解説へ ▸</div>
+      </div>
+      <div class="face back">
+        <div class="q-label">誤答 → 正解へ変換</div>
+        ${c.conv.map(p=>`<div class="conv"><span class="x">×</span> ${p[0]}<br><span class="o">○</span> ${p[1]}</div>`).join('')}
+        <div class="summary">${c.summary}</div>
+      </div>
+    </div>
+  `;
+  slot.addEventListener('click', ()=>{
+    slot.classList.toggle('flipped');
+    if(slot.classList.contains('flipped')){
+      document.getElementById('badge-'+i).textContent='済';
+      document.getElementById('badge-'+i).classList.add('on');
+      updateProgress();
+    }
+  });
+  grid.appendChild(slot);
+});
+
+function updateProgress(){
+  const done = document.querySelectorAll('.done-badge.on').length;
+  document.getElementById('pf').style.width = (done/cards.length*100)+'%';
+  document.getElementById('pc').textContent = done+' / '+cards.length;
+}
+</script>
+</body>
+</html>

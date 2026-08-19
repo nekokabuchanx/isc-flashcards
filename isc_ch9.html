@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>USCPA・ISC論点まとめ ISC AreaII CH9 フラッシュカード</title>
+<meta property="og:title" content="シン・ISC論点厳選 | ISC AreaII CH9 フラッシュカード">
+<meta property="og:description" content="CIAの3要素、コンピュータ環境の脆弱性、認可・認証、ファイアウォール・IDS等のネットワークセキュリティを扱う章。">
+<meta property="og:image" content="https://nekokabuchanx.github.io/isc-flashcards/ogp.png">
+<meta property="og:url" content="https://nekokabuchanx.github.io/isc-flashcards/isc_ch9.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+  :root{
+    --ink:#14213D;
+    --paper:#F6F4EE;
+    --paper2:#EFEBE1;
+    --gold:#B8862B;
+    --teal:#1F5F5B;
+    --warn:#9C3B2E;
+    --line:#D8D2C2;
+    --text:#232323;
+    --sub:#6B6558;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    font-family:'Noto Sans JP','メイリオ',sans-serif;
+    color:var(--text);
+    padding:28px 20px 60px;
+  }
+
+  .masthead{
+    max-width:980px;margin:0 auto 22px;
+    border-bottom:3px solid var(--ink);
+    padding-bottom:14px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:16px;flex-wrap:wrap;
+  }
+  .masthead .brand{font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;}
+  .masthead h1{
+    font-family:'Noto Serif JP';font-weight:900;
+    font-size:22px;color:var(--ink);margin:2px 0 0;letter-spacing:.02em;
+  }
+  .masthead .en{font-size:12px;color:var(--sub);font-style:italic;margin-top:2px;}
+  .progress-wrap{text-align:right;min-width:150px;}
+  .progress-label{font-size:11px;color:var(--sub);margin-bottom:4px;}
+  .progress-bar{width:150px;height:6px;background:var(--paper2);border:1px solid var(--line);}
+  .progress-fill{height:100%;background:var(--teal);width:0%;transition:width .35s;}
+  .progress-count{font-size:13px;color:var(--ink);font-weight:700;margin-top:4px;}
+
+  .flowmap{
+    max-width:980px;margin:0 auto 12px;
+    background:var(--ink);color:var(--paper);
+    padding:16px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .flowmap .step{
+    font-size:13px;font-weight:700;padding:5px 10px;border:1px solid rgba(246,244,238,.35);
+    white-space:nowrap;
+  }
+  .flowmap .arrow{color:var(--gold);font-weight:900;}
+  .flow-caption{max-width:980px;margin:0 auto 26px;font-size:11.5px;color:var(--sub);text-align:right;font-style:italic;}
+
+  .learning-map{max-width:980px;margin:0 auto 32px;overflow-x:auto;}
+  .learning-map table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .learning-map th{
+    background:var(--ink);color:var(--paper);text-align:left;padding:8px 10px;font-weight:700;
+  }
+  .learning-map td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .learning-map tr:nth-child(even) td{background:var(--paper2);}
+  .learning-map .no{color:var(--gold);font-weight:900;width:28px;}
+  .learning-map .topic{font-weight:700;color:var(--ink);width:220px;}
+  .learning-map .rule{color:var(--teal);font-weight:700;white-space:nowrap;}
+
+  .grid{
+    max-width:980px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;
+  }
+  .card-slot{perspective:1600px;height:400px;}
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    cursor:pointer;
+  }
+  .card-slot.flipped .card{transform:rotateY(180deg);}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    border:1px solid var(--ink);display:flex;flex-direction:column;
+    padding:16px 16px 14px;overflow:hidden;
+  }
+  .front{background:var(--paper);}
+  .back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);}
+
+  .tag-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .no-badge{font-family:'Noto Serif JP';font-weight:900;font-size:18px;color:var(--gold);}
+  .done-badge{font-size:10px;letter-spacing:.08em;color:var(--sub);border:1px solid var(--line);padding:2px 6px;}
+  .front .done-badge.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+  .front h2{
+    font-family:'Noto Serif JP';font-size:14.5px;font-weight:700;color:var(--ink);
+    margin:0 0 8px;line-height:1.3;
+  }
+  .q-label{font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:6px;}
+  .front .question{
+    font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5;margin-bottom:10px;
+    padding:8px 10px;background:var(--paper2);border-left:3px solid var(--warn);
+  }
+  .front .why{font-size:12px;color:var(--sub);line-height:1.6;margin-bottom:10px;}
+  .front .rule-tag{
+    margin-top:auto;font-size:11px;color:var(--teal);font-weight:700;
+    border-top:1px dashed var(--line);padding-top:8px;
+  }
+  .flip-hint{font-size:10px;color:var(--sub);text-align:right;margin-top:6px;}
+
+  .back .core{font-size:12px;line-height:1.65;margin-bottom:8px;}
+  .back .conv{
+    font-size:11.5px;line-height:1.55;margin-bottom:7px;padding-bottom:7px;
+    border-bottom:1px solid rgba(246,244,238,.15);
+  }
+  .back .conv:last-of-type{border-bottom:none;}
+  .back .conv .x{color:#E0A79A;}
+  .back .conv .o{color:#9FD8B5;}
+  .back .summary{
+    font-size:11.5px;font-weight:700;line-height:1.5;color:#fff;
+    background:rgba(255,255,255,.08);padding:7px 9px;margin-top:auto;border-left:3px solid var(--gold);
+  }
+
+  footer{max-width:980px;margin:36px auto 0;font-size:11px;color:var(--sub);text-align:center;}
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div>
+      <div class="brand">シン・ISC論点厳選</div>
+      <h1>ISC AreaII CH9 情報セキュリティの基本原則・認証・ネットワークセキュリティ</h1>
+      <div class="en">Decision Framework — Security Principles / Authentication / Network Security</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">習得進捗</div>
+      <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+      <div class="progress-count" id="pc">0 / 9</div>
+    </div>
+  </div>
+
+  <div class="flowmap">
+    <div class="step">CIAの3要素</div>
+    <div class="arrow">→</div>
+    <div class="step">コンピュータ環境</div>
+    <div class="arrow">→</div>
+    <div class="step">認可・認証</div>
+    <div class="arrow">→</div>
+    <div class="step">ファイアウォール/IDS/VPN</div>
+  </div>
+  <div class="flow-caption">3要素は独立に評価する（1つが確保されても他は保証されない）という原則を押さえる。</div>
+
+  <div class="learning-map">
+    <table>
+      <tr><th class="no">No.</th><th class="topic">論点</th><th>判定ルール（暗記フック）</th></tr>
+      <tr><td class="no">01</td><td class="topic">情報セキュリティの3要素と基本原則</td><td class="rule">3要素は独立に評価、ゼロトラストとneed-to-knowは別概念</td></tr>
+      <tr><td class="no">02</td><td class="topic">多層セキュリティと多重防御</td><td class="rule">階層ごとの対策(多層)と同一階層での重ね合わせ(多重)は別軸</td></tr>
+      <tr><td class="no">03</td><td class="topic">コンピュータ環境の脆弱性とコントロール</td><td class="rule">環境的コントロールは電源・消火・温湿度の3分類で固定</td></tr>
+      <tr><td class="no">04</td><td class="topic">認可と認証</td><td class="rule">認可は権限を与えること、認証は本人性を確認すること</td></tr>
+      <tr><td class="no">05</td><td class="topic">認証の3要素</td><td class="rule">知識要素・所有要素・生体要素をそれぞれの脆弱性とセットで覚える</td></tr>
+      <tr><td class="no">06</td><td class="topic">パスワード認証のセキュリティ対策</td><td class="rule">対策と想定脅威を対で覚える</td></tr>
+      <tr><td class="no">07</td><td class="topic">ファイアウォールの2種類</td><td class="rule">パケットフィルタリング型とアプリケーションゲートウェイ型</td></tr>
+      <tr><td class="no">08</td><td class="topic">DMZ・VPN・IDS</td><td class="rule">IDSは異常監視・通知のみで遮断機能はない</td></tr>
+      <tr><td class="no">09</td><td class="topic">ワイヤレスセキュリティとエンドポイント対策</td><td class="rule">Wi-Fi暗号化は盗聴防止のみ、なりすまし等には別対策が必要</td></tr>
+    </table>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>クリック / タップでカードが反転します。裏面を見た論点は自動でチェックが付きます。 © 2026 @nekokabuchanx</footer>
+
+<script>
+const cards = [
+{
+"no": "01",
+"title": "情報セキュリティの3要素と基本原則",
+"rule": "3要素は独立に評価、ゼロトラストとneed-to-knowは別概念",
+"q": "機密性（confidentiality）が確保されていれば、インテグリティや可用性も自動的に確保されているとみなせる。",
+"why": "CIAの3要素（機密性・インテグリティ・可用性）は独立に評価すべきで、1つが確保されても他は保証されない。",
+"conv": [
+[
+"機密性が確保されれば他の要素も自動的に確保される",
+"3要素は独立して評価しなければならない"
+],
+[
+"最小権限の原則とneed-to-knowの原則は同一の考え方である",
+"最小権限（権限範囲の限定）とneed-to-know（アクセス許可対象の限定）は別の考え方"
+],
+[
+"ゼロトラストは内部ネットワークを無条件に信頼する考え方である",
+"ゼロトラストは組織の内外を問わずいかなる者も無条件でアクセスさせない考え方"
+]
+],
+"summary": "CIAの3要素（機密性・インテグリティ・可用性）は独立評価。ゼロトラストと最小権限、need-to-knowはそれぞれ異なる原則として区別する。"
+},
+{
+"no": "02",
+"title": "多層セキュリティと多重防御",
+"rule": "階層ごとの対策(多層)と同一階層での重ね合わせ(多重)は別軸",
+"q": "多要素認証はデータセキュリティレイヤーの対策例である。",
+"why": "多要素認証はネットワークレイヤーの対策例。データセキュリティレイヤーの対策例はデータのバックアップ。境界防御レイヤーはファイアウォール・IDS・IPS、人的レイヤーはセキュリティポリシー。",
+"conv": [
+[
+"多要素認証はデータセキュリティレイヤーの対策である",
+"多要素認証はネットワークレイヤーの対策である"
+],
+[
+"多重防御の3要素にはオンプレミス/クラウドの別が含まれる",
+"多重防御の3要素は管理統制・物理的統制・技術的統制である"
+],
+[
+"多層セキュリティと多重防御は同一の概念である",
+"多層セキュリティ（階層ごと）と多重防御（同一階層で重ねる）は別概念で補完的関係にある"
+]
+],
+"summary": "多層セキュリティ＝階層（境界防御・ネットワーク・データ・人的）ごとの対策配置。多重防御＝管理統制・物理的統制・技術的統制の重ね合わせ。"
+},
+{
+"no": "03",
+"title": "コンピュータ環境の脆弱性とコントロール",
+"rule": "環境的コントロールは電源・消火・温湿度の3分類で固定",
+"q": "二酸化炭素消火装置は、常時人が滞在する場所に設置しても問題ない。",
+"why": "二酸化炭素消火装置は人体への危険から常時人が滞在する場所には設置不可。水を用いた消火はデータ機器の二次被害が大きいため、ガス系消火剤が有効とされる。",
+"conv": [
+[
+"二酸化炭素消火装置は常時人が滞在する場所に設置してよい",
+"二酸化炭素消火装置は人体への危険から常時人が滞在する場所には設置不可"
+],
+[
+"温湿度管理では乾燥しすぎても問題は生じない",
+"乾燥しすぎると静電気が故障原因となる（冷やしすぎは結露の原因）"
+],
+[
+"環境的コントロールの分類は消火設備のみである",
+"環境的コントロールは電源管理・消火設備・温度湿度管理の3分類"
+]
+],
+"summary": "環境的コントロールは電源管理（UPS・自家発電）・消火設備（ガス系消火剤、CO2は人がいる場所NG）・温湿度管理（ASHRAEガイドライン）の3分類。"
+},
+{
+"no": "04",
+"title": "認可と認証",
+"rule": "認可は権限を与えること、認証は本人性を確認すること",
+"q": "認証（authentication）とは、規定に基づき適切なレベルのアクセス権をユーザーへ付与することである。",
+"why": "アクセス権の付与は認可（authorization）の定義。認証はユーザーの資格情報（ID・パスワード、生体スキャン等）に基づき、そのアクセスを認めるか否かを判断すること。",
+"conv": [
+[
+"認証はアクセス権を付与することである",
+"アクセス権を付与するのは認可であり、認証は本人性を確認すること"
+],
+[
+"多要素認証は同じ要素を複数回認証することである",
+"同じ要素を複数回認証するのは多段階認証。多要素認証は異なる要素を組み合わせる"
+],
+[
+"なりすまし対策として最も有効なのはパスワードである",
+"なりすまし対策として最も有効なのは生体認証である"
+]
+],
+"summary": "認可＝権限付与、認証＝本人性確認、と明確に区別する。多要素認証（異なる要素の組合せ）と多段階認証（同じ要素の複数回）も混同しない。"
+},
+{
+"no": "05",
+"title": "認証の3要素",
+"rule": "知識要素・所有要素・生体要素をそれぞれの脆弱性とセットで覚える",
+"q": "所有要素（possession factors）は、貸し借りが不可能なため紛失・盗難のリスクが存在しない。",
+"why": "所有要素（トークン・身分証明書等）は貸し借りが可能なため、認証が無効化されるリスクや紛失・盗難のリスクを伴う。",
+"conv": [
+[
+"所有要素は貸し借りが不可能である",
+"所有要素は貸し借りが可能であり紛失・盗難のリスクを伴う"
+],
+[
+"生体要素は変更可能で漏洩時の影響は小さい",
+"生体要素は変更不能なため漏洩時の影響が非常に大きい"
+],
+[
+"知識要素はブルートフォース攻撃に対して強固である",
+"知識要素はパスワード等であり漏洩・盗聴・総当たり攻撃に弱い"
+]
+],
+"summary": "知識要素（漏洩・総当たりに弱い）・所有要素（貸借・紛失リスク）・生体要素（変更不能・漏洩時の影響大）の3要素それぞれの弱点を対で覚える。"
+},
+{
+"no": "06",
+"title": "パスワード認証のセキュリティ対策",
+"rule": "対策と想定脅威を対で覚える",
+"q": "パスワードの定期変更は、近年ではセキュリティ強化策として強く推奨されている。",
+"why": "パスワードの定期変更は、パターン化・使い回しを誘発するため近年は非推奨とされる。ログイン失敗回数制限（ブルートフォース対策）、使い回し防止（パスワードリスト対策）、辞書に無い単語の使用（辞書攻撃対策）が有効。",
+"conv": [
+[
+"パスワードの定期変更は近年強く推奨されている",
+"パスワードの定期変更はパターン化を誘発するため近年は非推奨"
+],
+[
+"ログイン制限はパスワードリスト攻撃への対策である",
+"ログイン制限（回数制限）はブルートフォース攻撃への対策である"
+],
+[
+"辞書攻撃への対策は他所のパスワードを使い回さないことである",
+"辞書攻撃への対策は辞書に載っている単語をパスワードに用いないことである"
+]
+],
+"summary": "ブルートフォース攻撃→ログイン制限、パスワードリスト攻撃→使い回し禁止、辞書攻撃→辞書の単語不使用、という対策と脅威の対応関係を押さえる。"
+},
+{
+"no": "07",
+"title": "ファイアウォールの2種類",
+"rule": "パケットフィルタリング型とアプリケーションゲートウェイ型",
+"q": "アプリケーションゲートウェイ型ファイアウォールは、パケットのヘッダー情報のみで通過可否を判断する最も基本的な機能を持つ。",
+"why": "ヘッダー情報のみで通過可否を判断するのはパケットフィルタリング型。アプリケーションゲートウェイ型はプロキシサーバーで通信を中継し、IPアドレスの隠蔽等より高度なコントロールができる。",
+"conv": [
+[
+"アプリケーションゲートウェイ型はヘッダー情報のみで判断する",
+"ヘッダー情報のみで判断するのはパケットフィルタリング型である"
+],
+[
+"パケットフィルタリング型はIPアドレスを隠蔽できる",
+"IPアドレスの隠蔽ができるのはアプリケーションゲートウェイ型である"
+],
+[
+"ファイアウォールの種類は1種類のみである",
+"制御方式によりパケットフィルタリング型とアプリケーションゲートウェイ型の2種類に大別される"
+]
+],
+"summary": "パケットフィルタリング型（ヘッダー情報で判断・基本的）とアプリケーションゲートウェイ型（プロキシで中継・IP隠蔽可）の2種類を区別する。"
+},
+{
+"no": "08",
+"title": "DMZ・VPN・IDS",
+"rule": "IDSは異常監視・通知のみで遮断機能はない",
+"q": "侵入検知システム（IDS）は、不正な通信を検知した際にその通信を自動的に遮断する機能を持つ。",
+"why": "IDSはネットワーク上の異常を監視し管理者に通知するが、遮断機能はなく暗号化パケットは分析できない。ファイアウォールは特定通信の遮断を目的とした「フェンス」であり、侵入検知が目的ではない。",
+"conv": [
+[
+"IDSは不正通信を自動的に遮断する",
+"IDSは異常を監視・通知するのみで遮断機能はない"
+],
+[
+"ファイアウォールの目的は侵入検知である",
+"ファイアウォールの目的は特定通信の遮断である（侵入検知はIDSの役割）"
+],
+[
+"DMZは内部ネットワークと同一のセグメントに公開サーバーを置く",
+"DMZは新設した独立ネットワークセグメントに公開サーバーを置き内外から隔離する"
+]
+],
+"summary": "DMZ（公開サーバーの隔離）・VPN（暗号化された仮想専用線）・IDS（検知のみ・遮断なし）を機能範囲で明確に区別する。"
+},
+{
+"no": "09",
+"title": "ワイヤレスセキュリティとエンドポイント対策",
+"rule": "Wi-Fi暗号化は盗聴防止のみ、なりすまし等には別対策が必要",
+"q": "Wi-Fiの暗号化技術（WPA2/WPA3等）は、なりすましやDoS攻撃、中間者攻撃も防止できる。",
+"why": "Wi-Fiの暗号化技術が防止するのは通信の盗聴（eavesdropping）のみ。なりすまし・DoS・中間者攻撃には別の対策が必要。",
+"conv": [
+[
+"Wi-Fi暗号化はなりすまし・DoS・中間者攻撃も防止する",
+"Wi-Fi暗号化が防止するのは通信の盗聴のみである"
+],
+[
+"アンチウイルスソフトは新種のウイルスにも保証された有効性を持つ",
+"アンチウイルスソフトは既知のウイルスには有効だが新種への有効性は保証されない"
+],
+[
+"ゼロデイ攻撃に最も有効なのはシグネチャベースのIDSである",
+"ゼロデイ攻撃にはアノマリーベースのIPSが最も有効である"
+]
+],
+"summary": "WEP→WPA→WPA2→WPA3と暗号化規格は進化するが盗聴対策に限定される点、アンチウイルス・IDS/IPSの限界（既知パターン中心）を押さえる。"
+}
+];
+
+const grid = document.getElementById('grid');
+cards.forEach((c,i)=>{
+  const slot = document.createElement('div');
+  slot.className='card-slot';
+  slot.id='slot-'+i;
+  slot.innerHTML = `
+    <div class="card">
+      <div class="face front">
+        <div class="tag-row">
+          <div class="no-badge">${c.no}</div>
+          <div class="done-badge" id="badge-${i}">未学習</div>
+        </div>
+        <h2>${c.title}</h2>
+        <div class="q-label">QUESTION（正誤判定）</div>
+        <div class="question">${c.q}</div>
+        <div class="why">${c.why}</div>
+        <div class="rule-tag">RULE｜${c.rule}</div>
+        <div class="flip-hint">タップして解説へ ▸</div>
+      </div>
+      <div class="face back">
+        <div class="q-label">誤答 → 正解へ変換</div>
+        ${c.conv.map(p=>`<div class="conv"><span class="x">×</span> ${p[0]}<br><span class="o">○</span> ${p[1]}</div>`).join('')}
+        <div class="summary">${c.summary}</div>
+      </div>
+    </div>
+  `;
+  slot.addEventListener('click', ()=>{
+    slot.classList.toggle('flipped');
+    if(slot.classList.contains('flipped')){
+      document.getElementById('badge-'+i).textContent='済';
+      document.getElementById('badge-'+i).classList.add('on');
+      updateProgress();
+    }
+  });
+  grid.appendChild(slot);
+});
+
+function updateProgress(){
+  const done = document.querySelectorAll('.done-badge.on').length;
+  document.getElementById('pf').style.width = (done/cards.length*100)+'%';
+  document.getElementById('pc').textContent = done+' / '+cards.length;
+}
+</script>
+</body>
+</html>

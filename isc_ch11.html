@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>USCPA・ISC論点まとめ ISC AreaIII CH11 フラッシュカード</title>
+<meta property="og:title" content="シン・ISC論点厳選 | ISC AreaIII CH11 フラッシュカード">
+<meta property="og:description" content="TSCの全体構成とCOSOフレームワークとの関係、共通規準・補足規準・追加規準を扱う章。">
+<meta property="og:image" content="https://nekokabuchanx.github.io/isc-flashcards/ogp.png">
+<meta property="og:url" content="https://nekokabuchanx.github.io/isc-flashcards/isc_ch11.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+  :root{
+    --ink:#14213D;
+    --paper:#F6F4EE;
+    --paper2:#EFEBE1;
+    --gold:#B8862B;
+    --teal:#1F5F5B;
+    --warn:#9C3B2E;
+    --line:#D8D2C2;
+    --text:#232323;
+    --sub:#6B6558;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    font-family:'Noto Sans JP','メイリオ',sans-serif;
+    color:var(--text);
+    padding:28px 20px 60px;
+  }
+
+  .masthead{
+    max-width:980px;margin:0 auto 22px;
+    border-bottom:3px solid var(--ink);
+    padding-bottom:14px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:16px;flex-wrap:wrap;
+  }
+  .masthead .brand{font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;}
+  .masthead h1{
+    font-family:'Noto Serif JP';font-weight:900;
+    font-size:22px;color:var(--ink);margin:2px 0 0;letter-spacing:.02em;
+  }
+  .masthead .en{font-size:12px;color:var(--sub);font-style:italic;margin-top:2px;}
+  .progress-wrap{text-align:right;min-width:150px;}
+  .progress-label{font-size:11px;color:var(--sub);margin-bottom:4px;}
+  .progress-bar{width:150px;height:6px;background:var(--paper2);border:1px solid var(--line);}
+  .progress-fill{height:100%;background:var(--teal);width:0%;transition:width .35s;}
+  .progress-count{font-size:13px;color:var(--ink);font-weight:700;margin-top:4px;}
+
+  .flowmap{
+    max-width:980px;margin:0 auto 12px;
+    background:var(--ink);color:var(--paper);
+    padding:16px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .flowmap .step{
+    font-size:13px;font-weight:700;padding:5px 10px;border:1px solid rgba(246,244,238,.35);
+    white-space:nowrap;
+  }
+  .flowmap .arrow{color:var(--gold);font-weight:900;}
+  .flow-caption{max-width:980px;margin:0 auto 26px;font-size:11.5px;color:var(--sub);text-align:right;font-style:italic;}
+
+  .learning-map{max-width:980px;margin:0 auto 32px;overflow-x:auto;}
+  .learning-map table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .learning-map th{
+    background:var(--ink);color:var(--paper);text-align:left;padding:8px 10px;font-weight:700;
+  }
+  .learning-map td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .learning-map tr:nth-child(even) td{background:var(--paper2);}
+  .learning-map .no{color:var(--gold);font-weight:900;width:28px;}
+  .learning-map .topic{font-weight:700;color:var(--ink);width:220px;}
+  .learning-map .rule{color:var(--teal);font-weight:700;white-space:nowrap;}
+
+  .grid{
+    max-width:980px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;
+  }
+  .card-slot{perspective:1600px;height:400px;}
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    cursor:pointer;
+  }
+  .card-slot.flipped .card{transform:rotateY(180deg);}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    border:1px solid var(--ink);display:flex;flex-direction:column;
+    padding:16px 16px 14px;overflow:hidden;
+  }
+  .front{background:var(--paper);}
+  .back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);}
+
+  .tag-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .no-badge{font-family:'Noto Serif JP';font-weight:900;font-size:18px;color:var(--gold);}
+  .done-badge{font-size:10px;letter-spacing:.08em;color:var(--sub);border:1px solid var(--line);padding:2px 6px;}
+  .front .done-badge.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+  .front h2{
+    font-family:'Noto Serif JP';font-size:14.5px;font-weight:700;color:var(--ink);
+    margin:0 0 8px;line-height:1.3;
+  }
+  .q-label{font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:6px;}
+  .front .question{
+    font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5;margin-bottom:10px;
+    padding:8px 10px;background:var(--paper2);border-left:3px solid var(--warn);
+  }
+  .front .why{font-size:12px;color:var(--sub);line-height:1.6;margin-bottom:10px;}
+  .front .rule-tag{
+    margin-top:auto;font-size:11px;color:var(--teal);font-weight:700;
+    border-top:1px dashed var(--line);padding-top:8px;
+  }
+  .flip-hint{font-size:10px;color:var(--sub);text-align:right;margin-top:6px;}
+
+  .back .core{font-size:12px;line-height:1.65;margin-bottom:8px;}
+  .back .conv{
+    font-size:11.5px;line-height:1.55;margin-bottom:7px;padding-bottom:7px;
+    border-bottom:1px solid rgba(246,244,238,.15);
+  }
+  .back .conv:last-of-type{border-bottom:none;}
+  .back .conv .x{color:#E0A79A;}
+  .back .conv .o{color:#9FD8B5;}
+  .back .summary{
+    font-size:11.5px;font-weight:700;line-height:1.5;color:#fff;
+    background:rgba(255,255,255,.08);padding:7px 9px;margin-top:auto;border-left:3px solid var(--gold);
+  }
+
+  footer{max-width:980px;margin:36px auto 0;font-size:11px;color:var(--sub);text-align:center;}
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div>
+      <div class="brand">シン・ISC論点厳選</div>
+      <h1>ISC AreaIII CH11 Trust Services Criteria</h1>
+      <div class="en">Decision Framework — Trust Services Criteria (TSC) / COSO Integration</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">習得進捗</div>
+      <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+      <div class="progress-count" id="pc">0 / 4</div>
+    </div>
+  </div>
+
+  <div class="flowmap">
+    <div class="step">共通規準(COSO17原則)</div>
+    <div class="arrow">→</div>
+    <div class="step">補足規準(4種類)</div>
+    <div class="arrow">→</div>
+    <div class="step">追加規準(A/PI/C/P)</div>
+    <div class="arrow">→</div>
+    <div class="step">カテゴリー別適用</div>
+  </div>
+  <div class="flow-caption">TSCはCOSOの原則・着眼点を基本とし、TSC業務特有の着眼点を追加、統制活動を補完する補足規準を設定する。</div>
+
+  <div class="learning-map">
+    <table>
+      <tr><th class="no">No.</th><th class="topic">論点</th><th>判定ルール（暗記フック）</th></tr>
+      <tr><td class="no">01</td><td class="topic">TSCの全体構成</td><td class="rule">共通規準＋補足規準＋追加規準の3層構造</td></tr>
+      <tr><td class="no">02</td><td class="topic">共通規準と着眼点</td><td class="rule">COSO原則番号の暗記より着眼点の追加のされ方の型が問われる</td></tr>
+      <tr><td class="no">03</td><td class="topic">補足規準（4種類）</td><td class="rule">全カテゴリー共通で統制活動(原則12)を補完する</td></tr>
+      <tr><td class="no">04</td><td class="topic">追加規準とセキュリティの扱い</td><td class="rule">セキュリティには追加規準が存在しない</td></tr>
+    </table>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>クリック / タップでカードが反転します。裏面を見た論点は自動でチェックが付きます。 © 2026 @nekokabuchanx</footer>
+
+<script>
+const cards = [
+{
+"no": "01",
+"title": "TSCの全体構成",
+"rule": "共通規準＋補足規準＋追加規準の3層構造",
+"q": "TSCの補足規準（Supplemental criteria）は、COSO原則の中でも統制環境（原則1〜5）を補完するために設定されている。",
+"why": "補足規準は統制活動（COSO原則12）を補完するものであり、統制環境を補完するものではない。補足規準は論理的・物理的アクセス統制、システム運用、変更管理、リスク軽減策の4種類。",
+"conv": [
+[
+"補足規準は統制環境を補完する",
+"補足規準は統制活動（原則12）を補完する"
+],
+[
+"TSCの着眼点は全カテゴリーに一律に適用される",
+"着眼点には全カテゴリー共通のものと特定カテゴリー限定のものがある"
+],
+[
+"共通規準はTSC固有の規準でCOSOとは無関係である",
+"共通規準はCOSOフレームワークの原則（17原則）そのものである"
+]
+],
+"summary": "TSCは共通規準（COSO17原則）・補足規準（統制活動を補完する4種類、全カテゴリー共通）・追加規準（カテゴリー別）の3層構造。"
+},
+{
+"no": "02",
+"title": "共通規準と着眼点",
+"rule": "COSO原則番号の暗記より着眼点の追加のされ方の型が問われる",
+"q": "TSC業務における統制活動（原則10〜12）は、原則10・11も含めTSC独自に細分化される。",
+"why": "原則10・11はCOSO標準のまま適用される。原則12「方針・手続の実行」のみがTSC独自に細分化され、補足規準4種類として整理される。",
+"conv": [
+[
+"原則10・11もTSC独自に細分化される",
+"原則10・11はCOSO標準のまま適用され、原則12のみが細分化される"
+],
+[
+"プライバシー限定の着眼点は全カテゴリーに一律適用される",
+"プライバシー限定の着眼点は該当カテゴリーの業務にのみ適用される"
+],
+[
+"リスク評価（原則6〜9）にTSC業務特有の着眼点は追加されない",
+"脅威・脆弱性の特定やベンダー起因リスクの分析などTSC特有の着眼点が追加される"
+]
+],
+"summary": "統制環境・リスク評価・情報伝達・モニタリングにはTSC特有の着眼点が追加されるが、統制活動は原則12のみが補足規準として細分化される。"
+},
+{
+"no": "03",
+"title": "補足規準（4種類）",
+"rule": "全カテゴリー共通で統制活動(原則12)を補完する",
+"q": "「システムの資産を保護するために」という一般的な表現の規準は、追加規準（特定カテゴリー限定）に分類される。",
+"why": "「システムの資産を保護するために」のような一般的な表現は補足規準（共通規準）と判定する。文言に特定カテゴリー名（例：処理のインテグリティ）が明示されていれば追加規準。",
+"conv": [
+[
+"一般的な表現の規準は追加規準に分類される",
+"一般的な表現の規準は補足規準（共通規準）に分類される"
+],
+[
+"補足規準は機密保持・プライバシーのみに適用される",
+"補足規準はSecurity〜Privacyの全カテゴリーに共通適用される"
+],
+[
+"リスク軽減策には保険利用の検討は含まれない",
+"事業中断へのリスク軽減策として保険利用の検討が含まれる"
+]
+],
+"summary": "補足規準は論理的・物理的アクセス統制／システム運用／変更管理／リスク軽減策の4種類。特定カテゴリー名の明示の有無で追加規準と判別する。"
+},
+{
+"no": "04",
+"title": "追加規準とセキュリティの扱い",
+"rule": "セキュリティには追加規準が存在しない",
+"q": "セキュリティ（Security）カテゴリーには、可用性等と同様に専用の追加規準（category-specific criteria）が存在する。",
+"why": "セキュリティカテゴリーには追加規準が存在せず、共通規準のみで評価される。追加規準が存在するのは可用性(A series)・処理のインテグリティ(PI series)・機密保持(C series)・プライバシー(P series)の4カテゴリー。",
+"conv": [
+[
+"セキュリティには専用の追加規準が存在する",
+"セキュリティには追加規準が存在せず共通規準のみで評価される"
+],
+[
+"追加規準は5カテゴリーすべてに存在する",
+"追加規準は可用性・処理のインテグリティ・機密保持・プライバシーの4カテゴリーのみ"
+],
+[
+"追加規準は複数カテゴリーに横断的に適用される",
+"各追加規準は対応する1カテゴリーのみに適用される"
+]
+],
+"summary": "追加規準はA(可用性)・PI(処理のインテグリティ)・C(機密保持)・P(プライバシー)の4シリーズ。セキュリティのみ追加規準を持たない点が頻出論点。"
+}
+];
+
+const grid = document.getElementById('grid');
+cards.forEach((c,i)=>{
+  const slot = document.createElement('div');
+  slot.className='card-slot';
+  slot.id='slot-'+i;
+  slot.innerHTML = `
+    <div class="card">
+      <div class="face front">
+        <div class="tag-row">
+          <div class="no-badge">${c.no}</div>
+          <div class="done-badge" id="badge-${i}">未学習</div>
+        </div>
+        <h2>${c.title}</h2>
+        <div class="q-label">QUESTION（正誤判定）</div>
+        <div class="question">${c.q}</div>
+        <div class="why">${c.why}</div>
+        <div class="rule-tag">RULE｜${c.rule}</div>
+        <div class="flip-hint">タップして解説へ ▸</div>
+      </div>
+      <div class="face back">
+        <div class="q-label">誤答 → 正解へ変換</div>
+        ${c.conv.map(p=>`<div class="conv"><span class="x">×</span> ${p[0]}<br><span class="o">○</span> ${p[1]}</div>`).join('')}
+        <div class="summary">${c.summary}</div>
+      </div>
+    </div>
+  `;
+  slot.addEventListener('click', ()=>{
+    slot.classList.toggle('flipped');
+    if(slot.classList.contains('flipped')){
+      document.getElementById('badge-'+i).textContent='済';
+      document.getElementById('badge-'+i).classList.add('on');
+      updateProgress();
+    }
+  });
+  grid.appendChild(slot);
+});
+
+function updateProgress(){
+  const done = document.querySelectorAll('.done-badge.on').length;
+  document.getElementById('pf').style.width = (done/cards.length*100)+'%';
+  document.getElementById('pc').textContent = done+' / '+cards.length;
+}
+</script>
+</body>
+</html>

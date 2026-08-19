@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>USCPA・ISC論点まとめ ISC AreaII CH10 フラッシュカード</title>
+<meta property="og:title" content="シン・ISC論点厳選 | ISC AreaII CH10 フラッシュカード">
+<meta property="og:description" content="脅威エージェントの6分類、サイバー攻撃の4段階プロセス、IoT・クラウド・BYODのリスクを扱う章。">
+<meta property="og:image" content="https://nekokabuchanx.github.io/isc-flashcards/ogp.png">
+<meta property="og:url" content="https://nekokabuchanx.github.io/isc-flashcards/isc_ch10.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+  :root{
+    --ink:#14213D;
+    --paper:#F6F4EE;
+    --paper2:#EFEBE1;
+    --gold:#B8862B;
+    --teal:#1F5F5B;
+    --warn:#9C3B2E;
+    --line:#D8D2C2;
+    --text:#232323;
+    --sub:#6B6558;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    font-family:'Noto Sans JP','メイリオ',sans-serif;
+    color:var(--text);
+    padding:28px 20px 60px;
+  }
+
+  .masthead{
+    max-width:980px;margin:0 auto 22px;
+    border-bottom:3px solid var(--ink);
+    padding-bottom:14px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+    gap:16px;flex-wrap:wrap;
+  }
+  .masthead .brand{font-size:11px;letter-spacing:.14em;color:var(--sub);text-transform:uppercase;}
+  .masthead h1{
+    font-family:'Noto Serif JP';font-weight:900;
+    font-size:22px;color:var(--ink);margin:2px 0 0;letter-spacing:.02em;
+  }
+  .masthead .en{font-size:12px;color:var(--sub);font-style:italic;margin-top:2px;}
+  .progress-wrap{text-align:right;min-width:150px;}
+  .progress-label{font-size:11px;color:var(--sub);margin-bottom:4px;}
+  .progress-bar{width:150px;height:6px;background:var(--paper2);border:1px solid var(--line);}
+  .progress-fill{height:100%;background:var(--teal);width:0%;transition:width .35s;}
+  .progress-count{font-size:13px;color:var(--ink);font-weight:700;margin-top:4px;}
+
+  .flowmap{
+    max-width:980px;margin:0 auto 12px;
+    background:var(--ink);color:var(--paper);
+    padding:16px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .flowmap .step{
+    font-size:13px;font-weight:700;padding:5px 10px;border:1px solid rgba(246,244,238,.35);
+    white-space:nowrap;
+  }
+  .flowmap .arrow{color:var(--gold);font-weight:900;}
+  .flow-caption{max-width:980px;margin:0 auto 26px;font-size:11.5px;color:var(--sub);text-align:right;font-style:italic;}
+
+  .learning-map{max-width:980px;margin:0 auto 32px;overflow-x:auto;}
+  .learning-map table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .learning-map th{
+    background:var(--ink);color:var(--paper);text-align:left;padding:8px 10px;font-weight:700;
+  }
+  .learning-map td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .learning-map tr:nth-child(even) td{background:var(--paper2);}
+  .learning-map .no{color:var(--gold);font-weight:900;width:28px;}
+  .learning-map .topic{font-weight:700;color:var(--ink);width:220px;}
+  .learning-map .rule{color:var(--teal);font-weight:700;white-space:nowrap;}
+
+  .grid{
+    max-width:980px;margin:0 auto;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;
+  }
+  .card-slot{perspective:1600px;height:400px;}
+  .card{
+    position:relative;width:100%;height:100%;
+    transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);
+    cursor:pointer;
+  }
+  .card-slot.flipped .card{transform:rotateY(180deg);}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    border:1px solid var(--ink);display:flex;flex-direction:column;
+    padding:16px 16px 14px;overflow:hidden;
+  }
+  .front{background:var(--paper);}
+  .back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);}
+
+  .tag-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .no-badge{font-family:'Noto Serif JP';font-weight:900;font-size:18px;color:var(--gold);}
+  .done-badge{font-size:10px;letter-spacing:.08em;color:var(--sub);border:1px solid var(--line);padding:2px 6px;}
+  .front .done-badge.on{background:var(--teal);color:#fff;border-color:var(--teal);}
+
+  .front h2{
+    font-family:'Noto Serif JP';font-size:14.5px;font-weight:700;color:var(--ink);
+    margin:0 0 8px;line-height:1.3;
+  }
+  .q-label{font-size:10px;letter-spacing:.1em;color:var(--gold);font-weight:700;margin-bottom:6px;}
+  .front .question{
+    font-size:13.5px;font-weight:700;color:var(--warn);line-height:1.5;margin-bottom:10px;
+    padding:8px 10px;background:var(--paper2);border-left:3px solid var(--warn);
+  }
+  .front .why{font-size:12px;color:var(--sub);line-height:1.6;margin-bottom:10px;}
+  .front .rule-tag{
+    margin-top:auto;font-size:11px;color:var(--teal);font-weight:700;
+    border-top:1px dashed var(--line);padding-top:8px;
+  }
+  .flip-hint{font-size:10px;color:var(--sub);text-align:right;margin-top:6px;}
+
+  .back .core{font-size:12px;line-height:1.65;margin-bottom:8px;}
+  .back .conv{
+    font-size:11.5px;line-height:1.55;margin-bottom:7px;padding-bottom:7px;
+    border-bottom:1px solid rgba(246,244,238,.15);
+  }
+  .back .conv:last-of-type{border-bottom:none;}
+  .back .conv .x{color:#E0A79A;}
+  .back .conv .o{color:#9FD8B5;}
+  .back .summary{
+    font-size:11.5px;font-weight:700;line-height:1.5;color:#fff;
+    background:rgba(255,255,255,.08);padding:7px 9px;margin-top:auto;border-left:3px solid var(--gold);
+  }
+
+  footer{max-width:980px;margin:36px auto 0;font-size:11px;color:var(--sub);text-align:center;}
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div>
+      <div class="brand">シン・ISC論点厳選</div>
+      <h1>ISC AreaII CH10 脅威エージェント・サイバー攻撃と新技術のリスク</h1>
+      <div class="en">Decision Framework — Threat Agents / Cyber-Attack Stages / New Technology Risks</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">習得進捗</div>
+      <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
+      <div class="progress-count" id="pc">0 / 7</div>
+    </div>
+  </div>
+
+  <div class="flowmap">
+    <div class="step">事前調査</div>
+    <div class="arrow">→</div>
+    <div class="step">権限取得</div>
+    <div class="arrow">→</div>
+    <div class="step">不正実行</div>
+    <div class="arrow">→</div>
+    <div class="step">後処理/新技術リスク</div>
+  </div>
+  <div class="flow-caption">計画的サイバー攻撃は「事前調査→権限取得→不正実行→後処理」の4段階で進むという構造を押さえる。</div>
+
+  <div class="learning-map">
+    <table>
+      <tr><th class="no">No.</th><th class="topic">論点</th><th>判定ルール（暗記フック）</th></tr>
+      <tr><td class="no">01</td><td class="topic">脅威と脆弱性</td><td class="rule">脅威は発生源(人為的/環境的)×意図の有無(意図的/偶発的)の2軸で分類</td></tr>
+      <tr><td class="no">02</td><td class="topic">脅威エージェント</td><td class="rule">内部脅威か外部脅威かは組織との関係の深さで判定する</td></tr>
+      <tr><td class="no">03</td><td class="topic">ソーシャルエンジニアリングとWeb/モバイル攻撃</td><td class="rule">人間の行動を利用する点でシステム脆弱性の悪用と区別する</td></tr>
+      <tr><td class="no">04</td><td class="topic">サイバー攻撃の4段階プロセス</td><td class="rule">事前調査→権限取得→不正実行→後処理の順で進む</td></tr>
+      <tr><td class="no">05</td><td class="topic">IoTのセキュリティリスク</td><td class="rule">攻撃面の増加が本質。乗っ取り・データ漏洩・データ改ざんのリスク</td></tr>
+      <tr><td class="no">06</td><td class="topic">クラウドのセキュリティリスク</td><td class="rule">盗聴・なりすまし・障害・倒産・設定ミス等、多面的なリスクがある</td></tr>
+      <tr><td class="no">07</td><td class="topic">BYODのセキュリティリスク</td><td class="rule">組織はルール・端末対策・紛失時対応・退職時対応を検討する必要がある</td></tr>
+    </table>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>クリック / タップでカードが反転します。裏面を見た論点は自動でチェックが付きます。 © 2026 @nekokabuchanx</footer>
+
+<script>
+const cards = [
+{
+"no": "01",
+"title": "脅威と脆弱性",
+"rule": "脅威は発生源(人為的/環境的)×意図の有無(意図的/偶発的)の2軸で分類",
+"q": "ペネトレーションテストは、システムに想定外の大量データを投入し異常動作の有無を確認する検査である。",
+"why": "想定外のデータ投入による異常確認はファジング。ペネトレーションテストは実際に攻撃を仕掛け侵入できるかを試みる検査（侵入テスト）で、精度は実施者の技術レベルに左右される。",
+"conv": [
+[
+"ペネトレーションテストは大量データ投入による異常確認である",
+"大量データ投入による異常確認はファジングである"
+],
+[
+"脆弱性スキャンは実際に攻撃を仕掛けるテストである",
+"脆弱性スキャンはソフトウェアの脆弱性を網羅的に特定する自動化された検査である"
+],
+[
+"脅威の分類軸は発生源のみである",
+"脅威は発生源（人為的/環境的）×意図の有無（意図的/偶発的）の2軸で分類する"
+]
+],
+"summary": "脆弱性検査は脆弱性スキャン（網羅的自動特定）・ペネトレーションテスト（実際の侵入試行）・ファジング（異常データでの動作確認）の3種類を区別する。"
+},
+{
+"no": "02",
+"title": "脅威エージェント",
+"rule": "内部脅威か外部脅威かは組織との関係の深さで判定する",
+"q": "内部脅威（internal threats）は、常に意図的な不正行為のみを指す。",
+"why": "内部脅威は組織と深い関係を持つ人間による行為で、非意図的行為（不注意なマルウェアメール開封等）も含む。DDoS攻撃のような組織との関係を必要としない攻撃は外部脅威。",
+"conv": [
+[
+"内部脅威は意図的な不正行為のみを指す",
+"内部脅威は非意図的な行為（不注意な操作等）も含む"
+],
+[
+"スクリプトキディは高度な技術力を持つ攻撃者である",
+"スクリプトキディは入手したツールで攻撃する技術力の乏しい攻撃者である"
+],
+[
+"ソフトウェア・ベンダーが管理用アカウントを悪用した場合は外部脅威に該当する",
+"組織との深い関係の悪用であるため内部脅威に該当する"
+]
+],
+"summary": "内部脅威は「組織との関係の深さ」で判定し、非意図的行為も含む。クラッカー・国家支援型組織・ハクティビスト・スクリプトキディ等の分類も押さえる。"
+},
+{
+"no": "03",
+"title": "ソーシャルエンジニアリングとWeb/モバイル攻撃",
+"rule": "人間の行動を利用する点でシステム脆弱性の悪用と区別する",
+"q": "SYNフラッド攻撃は、ソーシャルエンジニアリングの一種である。",
+"why": "SYNフラッド・ブルートフォース攻撃・ランサムウェア感染はいずれも人間の行動を利用しないためソーシャルエンジニアリングに該当しない。「システムを直接狙うか」「人を騙すか」で切り分ける。",
+"conv": [
+[
+"SYNフラッドはソーシャルエンジニアリングの一種である",
+"SYNフラッドはシステムを直接狙う攻撃でソーシャルエンジニアリングではない"
+],
+[
+"水飲み場型攻撃はソーシャルエンジニアリングに該当しない",
+"水飲み場型攻撃はターゲットがよく利用するサイトを乗っ取る手口でソーシャルエンジニアリングの一種である"
+],
+[
+"クロスサイトスクリプティングの攻撃対象はWebアプリそのものである",
+"XSSの攻撃対象はアプリではなく利用者のブラウザ側である"
+]
+],
+"summary": "ソーシャルエンジニアリング（人間の心理・行動を悪用）とシステム脆弱性の悪用（SYNフラッド等）を区別する。XSS・SQLインジェクション・悪魔の双子・スミッシング等のWeb/モバイル攻撃も整理する。"
+},
+{
+"no": "04",
+"title": "サイバー攻撃の4段階プロセス",
+"rule": "事前調査→権限取得→不正実行→後処理の順で進む",
+"q": "権限昇格（escalation of privilege）は、サイバー攻撃の「事前調査」段階に分類される。",
+"why": "権限昇格は侵入成功後に侵入をさらに進める行為で「不正実行」の一部。事前調査はフットプリンティングやポートスキャン等、侵入の糸口を見つけるための情報収集段階。",
+"conv": [
+[
+"権限昇格は事前調査段階に分類される",
+"権限昇格は不正実行段階に分類される"
+],
+[
+"バックドアの設置は事前調査段階の行為である",
+"バックドアの設置は後処理段階の行為である"
+],
+[
+"フットプリンティングは不正実行段階の行為である",
+"フットプリンティングは事前調査段階のターゲット分析行為である"
+]
+],
+"summary": "事前調査（フットプリンティング・ポートスキャン）→権限取得（ブルートフォース等）→不正実行（権限昇格含む）→後処理（ログ消去・バックドア設置）の4段階。"
+},
+{
+"no": "05",
+"title": "IoTのセキュリティリスク",
+"rule": "攻撃面の増加が本質。乗っ取り・データ漏洩・データ改ざんのリスク",
+"q": "IoT機器の増加は、攻撃者が守るべき対象（攻撃面）を減少させる効果がある。",
+"why": "IoT機器の増加は、脅威から守るべき対象（攻撃面）の増加を意味する。攻撃者に乗っ取られてネットワークに侵入されるリスクや、記録データの漏洩・改ざんリスクが増加する。",
+"conv": [
+[
+"IoT機器の増加は攻撃面を減少させる",
+"IoT機器の増加は攻撃面（攻撃対象領域）の増加を意味する"
+],
+[
+"IoT機器のデータ改ざんは軽微なリスクにとどまる",
+"工場の機械制御データ改ざんのように重大事故につながりうる"
+],
+[
+"IoTのリスクはデータ漏洩のみである",
+"乗っ取り・データ漏洩・データ改ざんの3方向のリスクがある"
+]
+],
+"summary": "IoT機器の増加＝攻撃面の増加。乗っ取り・データ漏洩・データ改ざんの3つのリスクが増加する点を押さえる。"
+},
+{
+"no": "06",
+"title": "クラウドのセキュリティリスク",
+"rule": "盗聴・なりすまし・障害・倒産・設定ミス等、多面的なリスクがある",
+"q": "クラウド・サービス・プロバイダーの倒産や採算性悪化は、利用者側のセキュリティリスクとは無関係である。",
+"why": "クラウド・サービス・プロバイダーの倒産・採算性悪化によるサービス停止は、クラウド利用に伴う重要なセキュリティリスクの一つとして挙げられる。",
+"conv": [
+[
+"プロバイダーの倒産は利用者のリスクと無関係である",
+"プロバイダーの倒産・採算性悪化はサービス停止リスクとして利用者に影響する"
+],
+[
+"クラウドの設定ミスはリスクの対象外である",
+"設定ミス等によるデータ消去・システム停止リスクがある"
+],
+[
+"他社のサービス利用増加はクラウドの可用性に影響しない",
+"他社のサービス利用増加によりクラウドサービス全体の可用性が低下しうる"
+]
+],
+"summary": "クラウドのリスクは盗聴・なりすまし・障害・プロバイダー倒産・設定ミス・他社利用増加による可用性低下など多面的に存在する。"
+},
+{
+"no": "07",
+"title": "BYODのセキュリティリスク",
+"rule": "組織はルール・端末対策・紛失時対応・退職時対応を検討する必要がある",
+"q": "BYODポリシーは、私的デバイスの使用を全面禁止する企業ほど策定が重要になる。",
+"why": "BYODポリシーは私的デバイスの使用を許容する組織がBYODユーザーにルールを課すために策定するもの。使用を全面禁止する企業はそもそも策定しない。",
+"conv": [
+[
+"BYODポリシーは使用を全面禁止する企業ほど重要である",
+"BYODポリシーは使用を許容する組織がルールを課すために策定する"
+],
+[
+"管理者アカウントは従業員のBYODで使用させてよい",
+"管理者アカウントは従業員のBYODで使用させてはならない"
+],
+[
+"IoT機器のベンダー支援体制の確認は無関係な論点である",
+"ベンダー支援体制の確認はシャドーIT及びゼロデイ攻撃のリスク軽減が目的である"
+]
+],
+"summary": "BYOD導入時は①基本ルールの制定②端末のセキュリティ対策③紛失・盗難時のリモートワイプ④退職時のデータ削除、を組織が検討する。"
+}
+];
+
+const grid = document.getElementById('grid');
+cards.forEach((c,i)=>{
+  const slot = document.createElement('div');
+  slot.className='card-slot';
+  slot.id='slot-'+i;
+  slot.innerHTML = `
+    <div class="card">
+      <div class="face front">
+        <div class="tag-row">
+          <div class="no-badge">${c.no}</div>
+          <div class="done-badge" id="badge-${i}">未学習</div>
+        </div>
+        <h2>${c.title}</h2>
+        <div class="q-label">QUESTION（正誤判定）</div>
+        <div class="question">${c.q}</div>
+        <div class="why">${c.why}</div>
+        <div class="rule-tag">RULE｜${c.rule}</div>
+        <div class="flip-hint">タップして解説へ ▸</div>
+      </div>
+      <div class="face back">
+        <div class="q-label">誤答 → 正解へ変換</div>
+        ${c.conv.map(p=>`<div class="conv"><span class="x">×</span> ${p[0]}<br><span class="o">○</span> ${p[1]}</div>`).join('')}
+        <div class="summary">${c.summary}</div>
+      </div>
+    </div>
+  `;
+  slot.addEventListener('click', ()=>{
+    slot.classList.toggle('flipped');
+    if(slot.classList.contains('flipped')){
+      document.getElementById('badge-'+i).textContent='済';
+      document.getElementById('badge-'+i).classList.add('on');
+      updateProgress();
+    }
+  });
+  grid.appendChild(slot);
+});
+
+function updateProgress(){
+  const done = document.querySelectorAll('.done-badge.on').length;
+  document.getElementById('pf').style.width = (done/cards.length*100)+'%';
+  document.getElementById('pc').textContent = done+' / '+cards.length;
+}
+</script>
+</body>
+</html>
